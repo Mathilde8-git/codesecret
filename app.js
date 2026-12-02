@@ -13,8 +13,21 @@ function showEndScene(outcome,secret=null){
  const landscape=document.createElement("div");landscape.className="egypt-landscape";landscape.setAttribute("aria-hidden","true");
  for(let i=0;i<3;i++){const pyramid=document.createElement("span");pyramid.className="egypt-pyramid pyramid-"+(i+1);landscape.append(pyramid);}panel.append(landscape);
  const deity=document.createElement("div");deity.className="deity-portrait "+(won?"ra-portrait":"seth-portrait");deity.setAttribute("aria-hidden","true");
- const halo=document.createElement("span");halo.className="deity-halo";halo.textContent=won?"☀":"𓃩";
- const face=document.createElement("span");face.className="deity-face";face.textContent=won?"𓁛":"𓃥";deity.append(halo,face);panel.append(deity);
+ if(won){
+  const halo=document.createElement("span");halo.className="deity-halo";halo.textContent="☀";
+  const face=document.createElement("span");face.className="deity-face";face.textContent="𓁛";deity.append(halo,face);
+ }else{
+  const sethImage=document.createElement("img");sethImage.className="seth-image";
+  sethImage.src="https://commons.wikimedia.org/wiki/Special:FilePath/Seth.JPG";
+  sethImage.alt="Représentation du dieu égyptien Seth avec sa tête animale caractéristique, son corps humain et ses attributs divins";
+  sethImage.loading="eager";sethImage.decoding="async";sethImage.referrerPolicy="no-referrer";
+  const sethCaption=document.createElement("span");sethCaption.className="seth-caption";sethCaption.textContent="SETH";
+  deity.append(sethImage,sethCaption);
+  const sethCredit=document.createElement("small");sethCredit.className="seth-credit";
+  sethCredit.innerHTML='Illustration : Medicalmycologist · <a href="https://commons.wikimedia.org/wiki/File:Seth.JPG" target="_blank" rel="noopener">Domaine public</a>';
+  deity.append(sethCredit);
+ }
+ panel.append(deity);
  if(won){
   const adventurer=document.createElement("figure");adventurer.className="brendan-appearance";
   const portrait=document.createElement("img");portrait.src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Brendan_Fraser_MFF_2025.jpg";portrait.alt="Photographie de Brendan Fraser";portrait.loading="lazy";
