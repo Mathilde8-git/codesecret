@@ -71,3 +71,7 @@ Exécution réalisée avec Node.js (moteur `game.js`, version du jeu **1.0.0**, 
 
 ## Direction artistique — Les cités d'or
 L'interface adopte désormais une ambiance d'expédition archéologique et de mystère céleste : jungle nocturne, pierre de temple, ornements dorés, pyramides incas stylisées et petit vaisseau mystérieux. Les six couleurs des pions du jeu sont strictement conservées ; seuls les décors, les surfaces, les typographies et les accents de l'interface changent. Les icônes PWA reprennent également le thème doré tout en gardant les quatre pions rouge, bleu, vert et jaune inchangés.
+
+
+## Scènes de fin — Égypte ancienne
+À la fin de chaque partie, le panneau de résultat se transforme en décor égyptien avec pyramides et frise de hiéroglyphes. En cas de victoire, Ra apparaît dans un médaillon solaire et félicite le joueur. En cas de défaite, Seth apparaît et annonce la perte ; le code secret est alors révélé avec ses quatre pions colorés. Une nouvelle partie réinitialise entièrement la scène. Ces illustrations sont dessinées en CSS et avec des caractères Unicode, sans image externe.
