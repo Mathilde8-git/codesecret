@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172238">
-  <meta name="description" content="Code secret : jeu de déduction en couleurs.">
-  <title>Code secret — jeu de déduction</title>
+  <meta name="theme-color" content="#10231f">
+  <meta name="description" content="Code secret : jeu de déduction dans l'univers des cités d'or.">
+  <title>Code secret — Les cités d'or</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
@@ -14,32 +14,39 @@
 <body>
   <main class="app">
     <header class="hero">
-      <p class="eyebrow">JEU DE DÉDUCTION · VERSION 1.0.0</p>
+      <div class="hero-art" aria-hidden="true">
+        <span class="temple temple-left"></span>
+        <span class="temple temple-right"></span>
+        <span class="ufo"><i></i></span>
+        <span class="sun-disc"></span>
+      </div>
+      <p class="eyebrow">EXPÉDITION · MYSTÈRES DES ANCIENNES CIVILISATIONS</p>
       <h1>Code <span>secret</span></h1>
-      <p>Retrouvez les quatre couleurs cachées en dix essais maximum.</p>
+      <p>Retrouvez les quatre couleurs cachées et percez le mystère du temple.</p>
+      <div class="hero-seal" aria-hidden="true"><span>✦</span> LE SECRET DES CITÉS D’OR <span>✦</span></div>
     </header>
     <section class="card" aria-label="Jeu Code secret">
       <div class="toolbar">
-        <div><p class="eyebrow">VOTRE PARTIE</p><strong id="attempt-count">Essai 1 sur 10</strong></div>
+        <div><p class="eyebrow">CARNET D’EXPÉDITION</p><strong id="attempt-count">Essai 1 sur 10</strong></div>
         <button class="button quiet" id="new-game" type="button">↻ Nouvelle partie</button>
       </div>
       <p id="message" class="message" role="status" aria-live="polite">Composez une proposition de quatre couleurs, puis validez-la.</p>
       <section id="solution" class="solution-panel" aria-live="polite" aria-label="Emplacement de la solution secrète">
         <p class="solution-placeholder">La solution secrète apparaîtra ici si vous perdez la partie.</p>
       </section>
-      <div class="section-heading"><h2>Vos propositions</h2><span>Indices à droite</span></div>
+      <div class="section-heading"><h2>Journal des tentatives</h2><span>Indices du temple à droite</span></div>
       <div id="history" class="history" aria-label="Historique des essais"></div>
       <section class="composer" aria-labelledby="composer-title">
-        <div class="section-heading"><h2 id="composer-title">Votre proposition</h2><span id="slot-instruction">Emplacement 1 sélectionné</span></div>
+        <div class="section-heading"><h2 id="composer-title">Décryptez le code</h2><span id="slot-instruction">Emplacement 1 sélectionné</span></div>
         <div id="slots" class="slots" aria-label="Quatre emplacements de couleur"></div>
-        <h3>Palette commune</h3>
+        <h3>Les six pierres de couleur</h3>
         <div id="palette" class="palette" aria-label="Palette des six couleurs"></div>
         <div class="controls">
           <button class="button primary" id="submit" type="button">Valider l’essai</button>
           <button class="button secondary" id="clear" type="button">Effacer</button>
         </div>
       </section>
-      <details class="rules"><summary>Règles du jeu</summary>
+      <details class="rules"><summary>Les règles de l’expédition</summary>
         <ul>
           <li>Le code secret contient quatre couleurs parmi rouge, bleu, vert, jaune, orange et violet. Les répétitions sont possibles.</li>
           <li>Vous avez dix essais. Les quatre couleurs sont ordonnées de gauche à droite et modifiables avant validation.</li>
@@ -52,7 +59,7 @@
     </section>
     <section class="share-card" aria-label="Partager le jeu">
       <details id="share-details">
-        <summary>📲 Partager Mastermind</summary>
+        <summary>📲 Transmettre la carte de l’expédition</summary>
         <div class="share-content">
           <p>Scannez ce QR code avec un téléphone pour ouvrir le jeu.</p>
           <img id="share-qr" alt="QR code pour ouvrir Mastermind" width="220" height="220" loading="lazy">
@@ -65,7 +72,7 @@
         </div>
       </details>
     </section>
-    <footer>Code secret · Projet pédagogique · v1.0.0</footer>
+    <footer>CODE SECRET · EXPÉDITION AUX CITÉS D’OR · v1.0.0</footer>
   </main>
   <script type="module" src="./app.js"></script>
 </body>
