@@ -281,3 +281,9 @@ footer{color:#c5b17b;letter-spacing:.12em;font-size:.68rem}
 .seth-credit{grid-column:1/-1;color:#dfc99f;font-size:.62rem;text-align:center;line-height:1.25;}
 .seth-credit a{color:#ffe8a1;text-decoration:underline;}
 @media(max-width:600px){.defeat-scene>.seth-portrait{width:100%;height:auto;min-height:140px;padding:6px}.seth-image{height:clamp(125px,42vw,185px);max-height:185px}.seth-credit{font-size:.56rem}}
+
+
+/* Seth : image Commons directe vérifiée, affichage intégral du portrait. */
+.defeat-scene>.seth-portrait{overflow:visible;min-width:0;min-height:220px;padding:8px;}
+.defeat-scene .seth-image{display:block!important;visibility:visible!important;opacity:1!important;width:100%;height:clamp(190px,27vw,300px);max-height:300px;object-fit:contain;object-position:center;background:#f4eee2;border:2px solid #d1a76a;border-radius:8px;}
+@media(max-width:600px){.defeat-scene>.seth-portrait{min-height:0;min-width:0;padding:6px}.defeat-scene .seth-image{height:clamp(150px,48vw,210px);max-height:210px}}
