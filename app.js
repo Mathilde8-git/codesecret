@@ -15,6 +15,12 @@ function showEndScene(outcome,secret=null){
  const deity=document.createElement("div");deity.className="deity-portrait "+(won?"ra-portrait":"seth-portrait");deity.setAttribute("aria-hidden","true");
  const halo=document.createElement("span");halo.className="deity-halo";halo.textContent=won?"☀":"𓃩";
  const face=document.createElement("span");face.className="deity-face";face.textContent=won?"𓁛":"𓃥";deity.append(halo,face);panel.append(deity);
+ if(!won){
+  const mummy=document.createElement("div");mummy.className="mummy-figure";mummy.setAttribute("role","img");mummy.setAttribute("aria-label","Une momie surgit des pyramides");
+  const head=document.createElement("span");head.className="mummy-head";head.textContent="𓁶";
+  const body=document.createElement("span");body.className="mummy-body";
+  mummy.append(head,body);panel.append(mummy);
+ }
  const title=document.createElement("strong");title.className="solution-label";title.textContent=won?"Ra, dieu du Soleil, vous félicite !":"Seth, maître du chaos, vous annonce votre défaite";panel.append(title);
  const speech=document.createElement("p");speech.className="deity-message";speech.textContent=won?"« Bravo, voyageur ! Ta perspicacité a percé le secret des pyramides. Le Soleil éclaire ta victoire ! »":"« Tu as échoué, voyageur… Le secret demeure inviolé. Le désert a eu raison de toi ! »";panel.append(speech);
  if(secret){const answer=document.createElement("div");answer.className="solution-answer";const caption=document.createElement("span");caption.className="answer-caption";caption.textContent="La combinaison secrète était :";answer.append(caption);const row=document.createElement("div");row.className="solution-pins";secret.forEach(c=>{const item=document.createElement("div");item.className="solution-item";item.append(pin(c));const name=document.createElement("span");name.textContent=INFO[c][0];item.append(name);row.append(item);});answer.append(row);panel.append(answer);}
