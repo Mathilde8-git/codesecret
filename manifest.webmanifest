@@ -1,14 +1,14 @@
 {
-  "name": "Code secret en couleurs",
+  "name": "Code secret — Les cités d'or",
   "short_name": "Code secret",
-  "description": "Jeu de déduction en couleurs, jouable hors connexion.",
+  "description": "Jeu de déduction en couleurs dans un univers de temples dorés et de mystères.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#101827",
-  "theme_color": "#172238",
+  "background_color": "#091713",
+  "theme_color": "#10231f",
   "icons": [
     {"src":"./icons/icon-192.svg","sizes":"192x192","type":"image/svg+xml","purpose":"any maskable"},
     {"src":"./icons/icon-512.svg","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}
