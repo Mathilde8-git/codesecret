@@ -15,6 +15,13 @@ function showEndScene(outcome,secret=null){
  const deity=document.createElement("div");deity.className="deity-portrait "+(won?"ra-portrait":"seth-portrait");deity.setAttribute("aria-hidden","true");
  const halo=document.createElement("span");halo.className="deity-halo";halo.textContent=won?"☀":"𓃩";
  const face=document.createElement("span");face.className="deity-face";face.textContent=won?"𓁛":"𓃥";deity.append(halo,face);panel.append(deity);
+ if(won){
+  const adventurer=document.createElement("figure");adventurer.className="brendan-appearance";
+  const portrait=document.createElement("img");portrait.src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Brendan_Fraser_MFF_2025.jpg";portrait.alt="Photographie de Brendan Fraser";portrait.loading="lazy";
+  const caption=document.createElement("figcaption");caption.textContent="Brendan Fraser célèbre votre victoire !";
+  const credit=document.createElement("small");credit.className="photo-credit";credit.append("Photo : Montclair Film · ",Object.assign(document.createElement("a"),{href:"https://commons.wikimedia.org/wiki/File:Brendan_Fraser_MFF_2025.jpg",textContent:"CC BY 4.0",target:"_blank",rel:"noopener"}));
+  adventurer.append(portrait,caption,credit);panel.append(adventurer);
+ }
  if(!won){
   const mummy=document.createElement("div");mummy.className="mummy-figure";mummy.setAttribute("role","img");mummy.setAttribute("aria-label","Une momie surgit des pyramides");
   const head=document.createElement("span");head.className="mummy-head";head.textContent="𓁶";
