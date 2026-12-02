@@ -74,4 +74,4 @@ L'interface adopte désormais une ambiance d'expédition archéologique et de my
 
 
 ## Scènes de fin — Égypte ancienne
-À la fin de chaque partie, le panneau de résultat se transforme en décor égyptien avec pyramides et frise de hiéroglyphes. En cas de victoire, Ra apparaît dans un médaillon solaire et félicite le joueur. En cas de défaite, Seth apparaît et annonce la perte ; le code secret est alors révélé avec ses quatre pions colorés. Une nouvelle partie réinitialise entièrement la scène. Ces illustrations sont dessinées en CSS et avec des caractères Unicode, sans image externe.
+À la fin de chaque partie, le panneau de résultat se transforme en décor égyptien avec pyramides et frise de hiéroglyphes. En cas de victoire, Ra apparaît dans un médaillon solaire et félicite le joueur. En cas de défaite, Seth annonce la perte et une momie surgit devant les pyramides ; le code secret est alors révélé avec ses quatre pions colorés. Une nouvelle partie réinitialise entièrement la scène. Ces illustrations sont dessinées en CSS et avec des caractères Unicode, sans image externe.
