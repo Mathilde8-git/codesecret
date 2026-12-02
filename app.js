@@ -32,4 +32,4 @@ $("share-native").addEventListener("click",async()=>{const data={title:"Mastermi
 $("copy-link").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(shareUrl);message("Lien copié ! Vous pouvez le partager.");}catch{message("Copie impossible dans ce navigateur. Sélectionnez le lien affiché.","error");}});
 
 // Enregistre le cache hors ligne pour rendre l’application installable.
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("Service worker non disponible",err)));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(err=>console.warn("Service worker non disponible",err)));}
