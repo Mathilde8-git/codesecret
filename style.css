@@ -119,3 +119,28 @@ footer{color:#c5b17b;letter-spacing:.12em;font-size:.68rem}
   .ufo{top:20px;transform:translateX(-50%) scale(.8)}
   .hero-seal{font-size:.58rem;letter-spacing:.12em}
 }
+
+
+/* Scène de fin égyptienne : elle n'apparaît qu'après une victoire ou une défaite. */
+.end-scene{position:relative;overflow:hidden;gap:10px;min-height:300px;margin-top:12px;padding:22px 16px 18px;border:2px solid #c69b4b;background:linear-gradient(180deg,#172b2a 0%,#28372b 54%,#a87535 100%);isolation:isolate}
+.end-scene::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.28;background:radial-gradient(circle at 50% 30%,#ffe7a0 0 2px,transparent 3px),radial-gradient(circle at 15% 45%,#ffe7a0 0 1px,transparent 2px),radial-gradient(circle at 85% 38%,#ffe7a0 0 1px,transparent 2px);background-size:48px 48px,37px 37px,53px 53px}
+.end-scene.victory-scene{box-shadow:0 0 35px #f5d26b40,inset 0 0 35px #e9bd5430;border-color:#ffe08a}
+.end-scene.defeat-scene{background:linear-gradient(180deg,#171b25 0%,#30272a 56%,#78502e 100%);border-color:#b9824c;box-shadow:0 0 35px #8e392b35,inset 0 0 35px #160e1833}
+.hieroglyphs{width:100%;color:#f6d58a;font-family:Georgia,serif;font-size:clamp(1.2rem,4vw,2rem);letter-spacing:.24em;text-align:center;text-shadow:0 0 12px #f6d58a55;line-height:1.4}
+.defeat-scene .hieroglyphs{color:#d7a66d;text-shadow:0 0 12px #9c523955}
+.egypt-landscape{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,5vw,42px);width:min(460px,100%);height:90px;margin:0 auto -2px;border-bottom:3px solid #e8c46c;background:linear-gradient(180deg,transparent 75%,#d7a34a22 76%)}
+.egypt-pyramid{display:block;position:relative;width:clamp(65px,17vw,112px);height:clamp(48px,12vw,76px);background:linear-gradient(100deg,#9a6a2d 0 48%,#f0c66d 49% 100%);clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 0 5px #100b07)}
+.pyramid-2{width:clamp(48px,12vw,78px);height:clamp(38px,9vw,60px);opacity:.88}
+.pyramid-3{opacity:.72}
+.deity-portrait{position:relative;display:grid;place-items:center;width:76px;height:76px;margin-top:-2px;border:3px solid #f5d783;border-radius:50%;background:radial-gradient(circle,#f7df9c 0 40%,#9a672e 42% 100%);box-shadow:0 0 0 5px #f5d78320,0 0 28px #f5d78355;color:#35220d}
+.deity-halo{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:2rem;color:#ffe58b;text-shadow:0 0 14px #ffdb67}
+.deity-face{font:900 1.1rem/1 Georgia,serif;letter-spacing:.08em}
+.ra-portrait{background:radial-gradient(circle,#fff0b2 0 38%,#d89d35 40% 100%)}
+.seth-portrait{border-color:#c28a62;background:radial-gradient(circle,#d6b28a 0 38%,#674338 40% 100%);color:#271817;box-shadow:0 0 0 5px #a65e4930,0 0 28px #a65e4955}
+.seth-portrait .deity-halo{color:#c78a68;text-shadow:0 0 12px #8c4a39}
+.end-scene .solution-label{margin:0;color:#fff0b3;font:700 clamp(1rem,3vw,1.25rem)/1.3 Georgia,serif;text-align:center}
+.deity-message{max-width:560px;margin:0 auto;color:#fff5d8;font:italic 1rem/1.55 Georgia,serif;text-align:center}
+.solution-answer{display:grid;justify-items:center;gap:8px;width:100%;margin-top:7px;padding-top:12px;border-top:1px solid #f2d18a88}
+.answer-caption{color:#ffedbd;font-size:.9rem;font-weight:800}
+.solution-answer .solution-pins{justify-content:center}
+@media(max-width:420px){.end-scene{min-height:280px;padding:18px 10px}.egypt-landscape{height:75px}.deity-portrait{width:66px;height:66px}.deity-message{font-size:.92rem}.hieroglyphs{letter-spacing:.12em}}
