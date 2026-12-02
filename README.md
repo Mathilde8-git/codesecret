@@ -67,3 +67,7 @@ Exécution réalisée avec Node.js (moteur `game.js`, version du jeu **1.0.0**, 
 | 3 — Victoire au dernier essai puis verrouillage | Les neuf premiers essais restent `playing`. Le dixième renvoie `won`, `attempt: 10`, 4 bien placées et 0 mal placée. Une tentative après la victoire renvoie `ok: false` (« La partie est terminée… ») ; l'état reste identique, à 10 essais utilisés. | **Réussi** · v1.0.0 |
 
 **Bilan : 3 scénarios sur 3 réussis.** Ces vérifications ciblent le moteur `game.js` avec secret fixé ; elles ne constituent pas un test manuel de l'interface dans un navigateur.
+
+
+## Direction artistique — Les cités d'or
+L'interface adopte désormais une ambiance d'expédition archéologique et de mystère céleste : jungle nocturne, pierre de temple, ornements dorés, pyramides incas stylisées et petit vaisseau mystérieux. Les six couleurs des pions du jeu sont strictement conservées ; seuls les décors, les surfaces, les typographies et les accents de l'interface changent. Les icônes PWA reprennent également le thème doré tout en gardant les quatre pions rouge, bleu, vert et jaune inchangés.
