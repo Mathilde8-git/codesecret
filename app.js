@@ -24,7 +24,15 @@ function showEndScene(outcome,secret=null){
  }
  if(!won){
   const mummy=document.createElement("figure");mummy.className="mummy-figure";
-  const portrait=document.createElement("img");portrait.src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Egyptian_Mummy.jpg";portrait.alt="Momie égyptienne entière dans son sarcophage, avec son masque funéraire doré, exposée au musée de Swansea";portrait.loading="lazy";
+  const portrait=document.createElement("img");
+  portrait.alt="Momie égyptienne entière dans son sarcophage, avec son masque funéraire doré, exposée au musée de Swansea";
+  portrait.loading="eager";portrait.decoding="async";portrait.referrerPolicy="no-referrer";
+  portrait.src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Egyptian_Mummy.jpg";
+  portrait.addEventListener("error",()=>{
+   if(portrait.dataset.fallbackTried==="1")return;
+   portrait.dataset.fallbackTried="1";
+   portrait.src="https://commons.wikimedia.org/wiki/Special:FilePath/Egyptian_Mummy.jpg";
+  });
   const caption=document.createElement("figcaption");caption.textContent="La momie révèle le secret…";
   const credit=document.createElement("small");credit.className="mummy-credit";credit.append("Photo : Tiia Monto · Swansea Museum · ",Object.assign(document.createElement("a"),{href:"https://commons.wikimedia.org/wiki/File:Egyptian_Mummy.jpg",textContent:"CC BY-SA 3.0",target:"_blank",rel:"noopener"}));
   mummy.append(portrait,caption,credit);panel.append(mummy);
