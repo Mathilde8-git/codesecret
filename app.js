@@ -1,4 +1,4 @@
-import {COLORS,MAX_ATTEMPTS,createGame,validateProposal} from "./game.js";
+import {COLORS,MAX_ATTEMPTS,createGame,validateProposal} from "./game.js?v=12";
 const INFO={rouge:["Rouge","#ef4444"],bleu:["Bleu","#3b82f6"],vert:["Vert","#22c55e"],jaune:["Jaune","#facc15"],orange:["Orange","#f97316"],violet:["Violet","#a855f7"]};
 let game,draft=["","","",""],selected=0;
 const $=id=>document.getElementById(id);
