@@ -33,7 +33,7 @@ export function createGame(fixedCode){
     history.push({proposal:[...proposal],...feedback});
     if(feedback.wellPlaced===CODE_LENGTH)status="won";
     else if(history.length===MAX_ATTEMPTS)status="lost";
-    return {ok:true,attempt:history.length,...feedback,status};
+    return {ok:true,attempt:history.length,...feedback,status,...(status==="lost"?{secret:[...secret]}:{})};
   }
   function getState(){return {status,attemptsUsed:history.length,attemptsRemaining:MAX_ATTEMPTS-history.length,history:history.map(x=>({proposal:[...x.proposal],wellPlaced:x.wellPlaced,misplaced:x.misplaced}))};}
   return {submit,getState};
