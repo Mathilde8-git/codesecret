@@ -1,7 +1,7 @@
 {
-  "name": "Code secret — Les cités d'or",
+  "name": "Code secret — Le secret des pyramides",
   "short_name": "Code secret",
-  "description": "Jeu de déduction en couleurs dans un univers de temples dorés et de mystères.",
+  "description": "Jeu de déduction en couleurs dans un univers de pyramides, de temples dorés et de mystères.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
