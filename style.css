@@ -262,3 +262,13 @@ footer{color:#c5b17b;letter-spacing:.12em;font-size:.68rem}
  .defeat-scene>.deity-message{grid-column:1/-1;grid-row:5;font-size:.95rem}
  .defeat-scene>.solution-answer{grid-column:1/-1;grid-row:6}
 }
+
+
+/* Fiabilise l'affichage de la photo de la momie dans la scène de défaite. */
+.defeat-scene>.mummy-figure{display:grid!important;visibility:visible;opacity:1;min-width:0;z-index:2}
+.defeat-scene>.mummy-figure img{display:block!important;visibility:visible;opacity:1;width:100%;min-height:110px;background:#17130e;object-fit:contain}
+.defeat-scene>.mummy-figure img:not([src]){min-height:150px}
+@media(max-width:600px){
+ .defeat-scene>.mummy-figure{min-width:0;align-self:stretch}
+ .defeat-scene>.mummy-figure img{min-height:100px;max-height:150px}
+}
