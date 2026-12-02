@@ -69,8 +69,8 @@ Exécution réalisée avec Node.js (moteur `game.js`, version du jeu **1.0.0**, 
 **Bilan : 3 scénarios sur 3 réussis.** Ces vérifications ciblent le moteur `game.js` avec secret fixé ; elles ne constituent pas un test manuel de l'interface dans un navigateur.
 
 
-## Direction artistique — Les cités d'or
-L'interface adopte désormais une ambiance d'expédition archéologique et de mystère céleste : jungle nocturne, pierre de temple, ornements dorés, pyramides incas stylisées et petit vaisseau mystérieux. Les six couleurs des pions du jeu sont strictement conservées ; seuls les décors, les surfaces, les typographies et les accents de l'interface changent. Les icônes PWA reprennent également le thème doré tout en gardant les quatre pions rouge, bleu, vert et jaune inchangés.
+## Direction artistique — Le secret des pyramides
+L'interface adopte désormais une ambiance d'expédition archéologique et de mystère céleste : jungle nocturne, pierre de temple, ornements dorés, pyramides incas stylisées et motifs de pyramides égyptiennes. Les six couleurs des pions du jeu sont strictement conservées ; seuls les décors, les surfaces, les typographies et les accents de l'interface changent. Les icônes PWA reprennent également le thème doré tout en gardant les quatre pions rouge, bleu, vert et jaune inchangés.
 
 
 ## Scènes de fin — Égypte ancienne
