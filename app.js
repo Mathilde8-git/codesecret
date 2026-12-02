@@ -12,15 +12,16 @@ function showEndScene(outcome,secret=null){
  const glyphs=document.createElement("div");glyphs.className="hieroglyphs";glyphs.setAttribute("aria-hidden","true");glyphs.textContent="𓂀 𓇳 𓆣 𓊖 𓋹 𓃭 𓅓";panel.append(glyphs);
  const landscape=document.createElement("div");landscape.className="egypt-landscape";landscape.setAttribute("aria-hidden","true");
  for(let i=0;i<3;i++){const pyramid=document.createElement("span");pyramid.className="egypt-pyramid pyramid-"+(i+1);landscape.append(pyramid);}panel.append(landscape);
- const deity=document.createElement("div");deity.className="deity-portrait "+(won?"ra-portrait":"seth-portrait");deity.setAttribute("aria-hidden","true");
+ const deity=document.createElement("div");deity.className="deity-portrait "+(won?"ra-portrait":"seth-portrait");if(won)deity.setAttribute("aria-hidden","true");
  if(won){
   const halo=document.createElement("span");halo.className="deity-halo";halo.textContent="☀";
   const face=document.createElement("span");face.className="deity-face";face.textContent="𓁛";deity.append(halo,face);
  }else{
   const sethImage=document.createElement("img");sethImage.className="seth-image";
-  sethImage.src="https://commons.wikimedia.org/wiki/Special:FilePath/Seth.JPG";
+  sethImage.src="https://upload.wikimedia.org/wikipedia/commons/8/88/Seth.JPG";
   sethImage.alt="Représentation du dieu égyptien Seth avec sa tête animale caractéristique, son corps humain et ses attributs divins";
-  sethImage.loading="eager";sethImage.decoding="async";sethImage.referrerPolicy="no-referrer";
+  sethImage.loading="eager";sethImage.decoding="async";sethImage.referrerPolicy="strict-origin-when-cross-origin";
+  sethImage.addEventListener("error",()=>{if(sethImage.dataset.fallbackTried==="1")return;sethImage.dataset.fallbackTried="1";sethImage.src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Seth.JPG/500px-Seth.JPG";});
   const sethCaption=document.createElement("span");sethCaption.className="seth-caption";sethCaption.textContent="SETH";
   deity.append(sethImage,sethCaption);
   const sethCredit=document.createElement("small");sethCredit.className="seth-credit";
