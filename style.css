@@ -174,3 +174,12 @@ footer{color:#c5b17b;letter-spacing:.12em;font-size:.68rem}
 @keyframes mummy-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.mummy-figure{animation:none}}
 @media(max-width:420px){.mummy-figure{transform:scale(.9);transform-origin:top center;margin-bottom:-8px}}
+
+
+/* Brendan Fraser rejoint Ra dans la scène de victoire. */
+.brendan-appearance{display:grid;justify-items:center;gap:6px;margin:2px auto 0;max-width:210px;animation:mummy-rise .8s ease-out both}
+.brendan-appearance img{display:block;width:clamp(112px,24vw,168px);height:clamp(140px,30vw,210px);object-fit:cover;object-position:center 25%;border:4px solid #f5d783;border-radius:14px;box-shadow:0 0 0 5px #f5d78325,0 8px 24px #0008}
+.brendan-appearance figcaption{color:#fff0b3;font:700 .95rem Georgia,serif;text-align:center}
+.photo-credit{color:#f0dfb2;font-size:.68rem}
+.photo-credit a{color:#ffe8a1;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.brendan-appearance{animation:none}}
