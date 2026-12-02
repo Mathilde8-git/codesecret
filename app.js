@@ -23,10 +23,11 @@ function showEndScene(outcome,secret=null){
   adventurer.append(portrait,caption,credit);panel.append(adventurer);
  }
  if(!won){
-  const mummy=document.createElement("div");mummy.className="mummy-figure";mummy.setAttribute("role","img");mummy.setAttribute("aria-label","Une momie surgit des pyramides");
-  const head=document.createElement("span");head.className="mummy-head";head.textContent="𓁶";
-  const body=document.createElement("span");body.className="mummy-body";
-  mummy.append(head,body);panel.append(mummy);
+  const mummy=document.createElement("figure");mummy.className="mummy-figure";
+  const portrait=document.createElement("img");portrait.src="https://upload.wikimedia.org/wikipedia/commons/8/87/Egyptian_mummy_.jpg";portrait.alt="Photographie d’une véritable momie égyptienne conservée dans un musée";portrait.loading="lazy";
+  const caption=document.createElement("figcaption");caption.textContent="Une momie égyptienne surgit des ténèbres…";
+  const credit=document.createElement("small");credit.className="mummy-credit";credit.append("Photo : Adbh266 · ",Object.assign(document.createElement("a"),{href:"https://commons.wikimedia.org/wiki/File:Egyptian_mummy_.jpg",textContent:"CC BY-SA 4.0",target:"_blank",rel:"noopener"}));
+  mummy.append(portrait,caption,credit);panel.append(mummy);
  }
  const title=document.createElement("strong");title.className="solution-label";title.textContent=won?"Ra, dieu du Soleil, vous félicite !":"Seth, maître du chaos, vous annonce votre défaite";panel.append(title);
  const speech=document.createElement("p");speech.className="deity-message";speech.textContent=won?"« Bravo, voyageur ! Ta perspicacité a percé le secret des pyramides. Le Soleil éclaire ta victoire ! »":"« Tu as échoué, voyageur… Le secret demeure inviolé. Le désert a eu raison de toi ! »";panel.append(speech);
