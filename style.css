@@ -232,3 +232,33 @@ footer{color:#c5b17b;letter-spacing:.12em;font-size:.68rem}
   .mummy-figure img{max-height:175px}
 }
 @media(prefers-reduced-motion:reduce){.mummy-figure{animation:none}}
+
+
+/* Écran de défaite : composition en trois panneaux, comme l'écran de victoire. */
+.end-scene.defeat-scene{
+  display:grid;grid-template-columns:minmax(110px,1fr) minmax(220px,1.65fr) minmax(150px,1fr);
+  grid-template-rows:auto auto auto auto auto;align-items:center;column-gap:clamp(8px,2vw,22px);
+  min-height:390px;padding:20px clamp(12px,2.5vw,28px);
+  background:radial-gradient(ellipse at 50% 42%,#6b3c2a55,transparent 55%),linear-gradient(180deg,#171b25 0%,#30272a 56%,#78502e 100%);
+}
+.defeat-scene>.hieroglyphs{grid-column:1/-1;grid-row:1}
+.defeat-scene>.egypt-landscape{grid-column:1/-1;grid-row:2;width:100%;max-width:760px}
+.defeat-scene>.seth-portrait{grid-column:1;grid-row:3/5;justify-self:center;width:clamp(100px,17vw,190px);height:clamp(100px,17vw,190px);border-radius:18px;background:radial-gradient(circle at 50% 35%,#c69a70 0 25%,#49302a 27% 100%);box-shadow:0 0 0 5px #a65e4930,0 0 32px #a65e4966}
+.defeat-scene>.seth-portrait .deity-face{font-size:clamp(2rem,5vw,4rem)}
+.defeat-scene>.seth-portrait .deity-halo{font-size:clamp(1.5rem,4vw,2.5rem)}
+.defeat-scene>.mummy-figure{grid-column:3;grid-row:3/5;width:100%;max-width:300px;align-self:center;margin:0;padding:7px}
+.defeat-scene>.mummy-figure img{max-height:190px;aspect-ratio:1.25/1;object-fit:cover;object-position:center}
+.defeat-scene>.solution-label{grid-column:2;grid-row:3;align-self:end;font-size:clamp(1.5rem,3.5vw,2.5rem);text-shadow:0 2px 12px #e4ad4a55}
+.defeat-scene>.deity-message{grid-column:2;grid-row:4;align-self:start;font-size:clamp(1rem,2vw,1.25rem)}
+.defeat-scene>.solution-answer{grid-column:1/-1;grid-row:5}
+@media(max-width:600px){
+ .end-scene.defeat-scene{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto;gap:10px;padding:14px 9px;min-height:0}
+ .defeat-scene>.hieroglyphs{grid-column:1/-1;grid-row:1}
+ .defeat-scene>.egypt-landscape{grid-column:1/-1;grid-row:2;height:72px}
+ .defeat-scene>.seth-portrait{grid-column:1;grid-row:3;width:min(100%,118px);height:118px}
+ .defeat-scene>.mummy-figure{grid-column:2;grid-row:3;width:100%;max-width:220px}
+ .defeat-scene>.mummy-figure img{height:120px;max-height:120px;aspect-ratio:1.25/1}
+ .defeat-scene>.solution-label{grid-column:1/-1;grid-row:4;font-size:1.45rem}
+ .defeat-scene>.deity-message{grid-column:1/-1;grid-row:5;font-size:.95rem}
+ .defeat-scene>.solution-answer{grid-column:1/-1;grid-row:6}
+}
