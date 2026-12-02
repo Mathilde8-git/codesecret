@@ -70,9 +70,6 @@ body::before{
 .temple::after{content:"";position:absolute;left:25%;right:25%;bottom:0;height:38%;border:2px solid #ffe8a1;background:repeating-linear-gradient(0deg,transparent 0 7px,#ffe8a155 8px 9px)}
 .temple-left{left:2%;transform:scale(.78)}
 .temple-right{right:2%;transform:scale(.95)}
-.ufo{position:absolute;top:25px;left:50%;width:70px;height:22px;transform:translateX(-50%);border:2px solid #f5d783;border-radius:50%;background:linear-gradient(#e8c46c,#8d672c);box-shadow:0 0 20px #e8c46c66}
-.ufo::before{content:"";position:absolute;left:23px;top:-14px;width:24px;height:17px;border:1px solid #f5d783;border-radius:50% 50% 20% 20%;background:#8bb8a077}
-.ufo i{position:absolute;left:12px;right:12px;bottom:4px;height:3px;border-radius:50%;background:#fff0b0;box-shadow:0 0 8px #fff0b0}
 .eyebrow{color:#e1c477;letter-spacing:.16em}
 h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:.015em;text-shadow:0 3px 18px #0009}
 h1 span{color:var(--gold-light);text-shadow:0 0 22px #e8c46c55}
@@ -116,7 +113,6 @@ footer{color:#c5b17b;letter-spacing:.12em;font-size:.68rem}
   .hero{padding-top:32px}
   .sun-disc{width:135px;height:135px}
   .temple{width:75px;height:60px}
-  .ufo{top:20px;transform:translateX(-50%) scale(.8)}
   .hero-seal{font-size:.58rem;letter-spacing:.12em}
 }
 
@@ -144,3 +140,26 @@ footer{color:#c5b17b;letter-spacing:.12em;font-size:.68rem}
 .answer-caption{color:#ffedbd;font-size:.9rem;font-weight:800}
 .solution-answer .solution-pins{justify-content:center}
 @media(max-width:420px){.end-scene{min-height:280px;padding:18px 10px}.egypt-landscape{height:75px}.deity-portrait{width:66px;height:66px}.deity-message{font-size:.92rem}.hieroglyphs{letter-spacing:.12em}}
+
+
+/* Pyramides plus architecturales : assises de pierre, arêtes et lumière rasante. */
+.temple{
+  width:clamp(94px,13vw,132px);height:clamp(78px,10vw,108px);opacity:.78;
+  background:repeating-linear-gradient(0deg,transparent 0 9px,#5d3e1c55 9px 11px),linear-gradient(112deg,#72502a 0%,#c18b43 46%,#f2d18a 47%,#a87535 100%);
+  clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 5px 5px #0008);
+}
+.temple::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 17px,#f7d99a66 17px 19px);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.temple::after{left:39%;right:39%;bottom:0;height:43%;border:0;border-top:2px solid #f5d994;background:linear-gradient(90deg,#3e2a18,#d2a45b 45%,#3e2a18);box-shadow:0 0 0 5px #4b321d55}
+.temple-left{transform:scale(.88);transform-origin:bottom left}
+.temple-right{transform:scale(1.04);transform-origin:bottom right}
+.egypt-landscape{height:112px;border-bottom:4px solid #d5a34e;background:radial-gradient(ellipse at 50% 100%,#e8c16c55 0 18%,transparent 68%),linear-gradient(180deg,transparent 62%,#9a6b352e 100%)}
+.egypt-pyramid{
+ width:clamp(82px,19vw,142px);height:clamp(64px,15vw,102px);
+ background:repeating-linear-gradient(0deg,transparent 0 10px,#5c3b1c66 10px 11px),repeating-linear-gradient(90deg,transparent 0 18px,#fff0bd20 18px 19px),linear-gradient(105deg,#77502a 0%,#b9823d 46%,#f4d28b 47%,#d4a45c 100%);
+ clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 5px 5px #160e08aa)
+}
+.egypt-pyramid::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 15px,#f7dda466 15px 17px),linear-gradient(90deg,#3f2b1b22,transparent 48%,#fff0bf22);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.egypt-pyramid::after{content:"";position:absolute;left:calc(50% - 3px);top:0;width:6px;height:7px;background:#ffe6a1;box-shadow:0 0 9px #ffe6a1aa}
+.pyramid-2{width:clamp(58px,13vw,94px);height:clamp(46px,10vw,72px)}
+.pyramid-3{opacity:.78}
+@media(max-width:420px){.egypt-landscape{height:88px}.temple{width:70px;height:60px}}
