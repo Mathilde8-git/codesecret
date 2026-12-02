@@ -183,3 +183,24 @@ footer{color:#c5b17b;letter-spacing:.12em;font-size:.68rem}
 .photo-credit{color:#f0dfb2;font-size:.68rem}
 .photo-credit a{color:#ffe8a1;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.brendan-appearance{animation:none}}
+
+
+/* La scène de défaite utilise une photographie de momie égyptienne réelle. */
+.mummy-figure{
+  display:grid;justify-items:center;gap:7px;
+  width:min(190px,62vw);height:auto;margin:4px auto 2px;
+  padding:8px;background:linear-gradient(145deg,#d7b56b,#604322 45%,#241b12);
+  border:2px solid #f0d28b;border-radius:12px;
+  box-shadow:0 10px 28px #000a,0 0 0 4px #e8c46c20;
+  animation:mummy-rise .8s ease-out both;
+}
+.mummy-figure img{
+  display:block;width:100%;height:210px;object-fit:cover;object-position:center 28%;
+  border:1px solid #f7e5b8;border-radius:5px;
+  filter:sepia(.12) contrast(1.08) saturate(.82);
+}
+.mummy-figure figcaption{color:#fff0b3;font:700 .86rem Georgia,serif;text-align:center}
+.mummy-credit{color:#f0dfb2;font-size:.66rem;text-align:center}
+.mummy-credit a{color:#ffe8a1;text-decoration:underline}
+@media(max-width:420px){.mummy-figure{width:min(160px,58vw)}.mummy-figure img{height:178px}}
+@media(prefers-reduced-motion:reduce){.mummy-figure{animation:none}}
