@@ -24,7 +24,9 @@
         <button class="button quiet" id="new-game" type="button">↻ Nouvelle partie</button>
       </div>
       <p id="message" class="message" role="status" aria-live="polite">Composez une proposition de quatre couleurs, puis validez-la.</p>
-      <section id="solution" class="solution-panel" aria-live="polite" hidden></section>
+      <section id="solution" class="solution-panel" aria-live="polite" aria-label="Emplacement de la solution secrète">
+        <p class="solution-placeholder">La solution secrète apparaîtra ici si vous perdez la partie.</p>
+      </section>
       <div class="section-heading"><h2>Vos propositions</h2><span>Indices à droite</span></div>
       <div id="history" class="history" aria-label="Historique des essais"></div>
       <section class="composer" aria-labelledby="composer-title">
