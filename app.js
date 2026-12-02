@@ -25,11 +25,11 @@ function showEndScene(outcome,secret=null){
  if(!won){
   const mummy=document.createElement("figure");mummy.className="mummy-figure";
   const portrait=document.createElement("img");portrait.src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Egyptian_Mummy.jpg";portrait.alt="Momie égyptienne entière dans son sarcophage, avec son masque funéraire doré, exposée au musée de Swansea";portrait.loading="lazy";
-  const caption=document.createElement("figcaption");caption.textContent="La momie royale se révèle dans son sarcophage…";
+  const caption=document.createElement("figcaption");caption.textContent="La momie révèle le secret…";
   const credit=document.createElement("small");credit.className="mummy-credit";credit.append("Photo : Tiia Monto · Swansea Museum · ",Object.assign(document.createElement("a"),{href:"https://commons.wikimedia.org/wiki/File:Egyptian_Mummy.jpg",textContent:"CC BY-SA 3.0",target:"_blank",rel:"noopener"}));
   mummy.append(portrait,caption,credit);panel.append(mummy);
  }
- const title=document.createElement("strong");title.className="solution-label";title.textContent=won?"Ra, dieu du Soleil, vous félicite !":"Seth, maître du chaos, vous annonce votre défaite";panel.append(title);
+ const title=document.createElement("strong");title.className="solution-label";title.textContent=won?"Ra, dieu du Soleil, vous félicite !":"Dommage… tu as perdu !";panel.append(title);
  const speech=document.createElement("p");speech.className="deity-message";speech.textContent=won?"« Bravo, voyageur ! Ta perspicacité a percé le secret des pyramides. Le Soleil éclaire ta victoire ! »":"« Tu as échoué, voyageur… Le secret demeure inviolé. Le désert a eu raison de toi ! »";panel.append(speech);
  if(secret){const answer=document.createElement("div");answer.className="solution-answer";const caption=document.createElement("span");caption.className="answer-caption";caption.textContent="La combinaison secrète était :";answer.append(caption);const row=document.createElement("div");row.className="solution-pins";secret.forEach(c=>{const item=document.createElement("div");item.className="solution-item";item.append(pin(c));const name=document.createElement("span");name.textContent=INFO[c][0];item.append(name);row.append(item);});answer.append(row);panel.append(answer);}
 }
