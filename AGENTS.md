@@ -14,12 +14,13 @@ Maintenir le jeu individuel « Code secret en couleurs » selon le document péd
 
 ## Architecture
 - `game.js` : logique, validation, score et état.
-- `app.js` : interface et `window.CodeSecretAPI`.
+- `app.js` : interface et exposition de `window.CodeSecretAPI`.
+- `api.js` : adaptateur API 0.2, partagé par l'interface et les tests.
 - `index.html`, `style.css` : structure et présentation.
 - `tests/game.test.js` : tests des règles.
 
 ## API
-Le projet exige l'API commune de test 0.2. Le document de consignes ne fournit pas le schéma exact. Ne prétends pas que l'API actuelle est officiellement conforme. Dès réception du contrat, vérifier signatures, paramètres, formats de retour et accès sur l'application publiée. L'API doit piloter le même jeu que l'interface et ne jamais révéler le secret.
+Le projet exige l'API commune de test 0.2. Le document de consignes ne fournit pas le schéma exact. Ne prétends pas que l'API actuelle est officiellement conforme. Dès réception du contrat, vérifier signatures, paramètres, formats de retour et accès sur l'application publiée. L'API doit piloter le même jeu que l'interface. `getState()` ne doit jamais révéler le secret ; les résultats et indices doivent suivre les mêmes règles que l'interface. Les tests de l'API sont dans `tests/game.test.js`.
 
 ## Méthode
 1. Lire le code avant modification.
