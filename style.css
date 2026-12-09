@@ -391,3 +391,8 @@ body::before{border:2px solid #d7ad58a8;outline:1px solid #f4d78344}
   box-shadow:none;
   text-shadow:0 1px 10px #e9c15a55;
 }
+
+
+/* Suppression du cadre décoratif global qui entourait visuellement le titre. */
+body::before{content:none!important;display:none!important;border:0!important;outline:0!important;}
+.hero,.hero h1,.hero-subtitle{border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;}
