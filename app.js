@@ -1,6 +1,7 @@
-import {COLORS,MAX_ATTEMPTS,createGame,validateProposal} from "./game.js?v=12";
+import {COLORS,MAX_ATTEMPTS,validateProposal} from "./game.js?v=13";
+import {createCodeSecretAPI} from "./api.js?v=1";
 const INFO={rouge:["Rouge","#ef4444"],bleu:["Bleu","#3b82f6"],vert:["Vert","#22c55e"],jaune:["Jaune","#facc15"],orange:["Orange","#f97316"],violet:["Violet","#a855f7"]};
-let game,draft=["","","",""],selected=0;
+let api,draft=["","","",""],selected=0;
 const $=id=>document.getElementById(id);
 function message(text,kind=""){$("message").className="message"+(kind?" "+kind:"");$("message").textContent=text;}
 function pin(id){const e=document.createElement("span");e.className="pin";e.style.background=id?INFO[id][1]:"#26364d";e.title=id?INFO[id][0]:"Vide";return e;}
@@ -62,8 +63,26 @@ function showEndScene(outcome,secret=null){
  const speech=document.createElement("p");speech.className="deity-message";speech.textContent=won?"« Bravo, voyageur ! Ta perspicacité a percé le secret des pyramides. Le Soleil éclaire ta victoire ! »":"« Tu as échoué, voyageur… Le secret demeure inviolé. Le désert a eu raison de toi ! »";panel.append(speech);
  if(secret){const answer=document.createElement("div");answer.className="solution-answer";const caption=document.createElement("span");caption.className="answer-caption";caption.textContent="La combinaison secrète était :";answer.append(caption);const row=document.createElement("div");row.className="solution-pins";secret.forEach(c=>{const item=document.createElement("div");item.className="solution-item";item.append(pin(c));const name=document.createElement("span");name.textContent=INFO[c][0];item.append(name);row.append(item);});answer.append(row);panel.append(answer);}
 }
+function handleApiEvent(event){
+ if(event.type==="newGame"){
+  draft=["","","",""];selected=0;
+  const panel=$("solution");panel.className="solution-panel";panel.setAttribute("aria-label","Emplacement de la solution secrète");panel.hidden=false;panel.replaceChildren();
+  const placeholder=document.createElement("p");placeholder.className="solution-placeholder";placeholder.textContent="La solution secrète apparaîtra ici si vous perdez la partie.";panel.append(placeholder);
+  message("Nouvelle partie ! Composez une proposition de quatre couleurs.");render();return;
+ }
+ const {result}=event;
+ if(result.ok){draft=["","","",""];selected=0;
+  if(result.status==="won"){message("Bravo ! Code trouvé en "+result.attempt+" essai(s).","win");showEndScene("won");}
+  else if(result.status==="lost"){message("Partie perdue après vos dix essais.","lose");showEndScene("lost",result.secret);}
+  else message("Indices : "+result.wellPlaced+" bien placée(s) et "+result.misplaced+" mal placée(s).");
+ }else message(result.error||"Proposition refusée.","error");
+ render();
+}
+api=createCodeSecretAPI({onChange:handleApiEvent});
+Object.defineProperty(window,"CodeSecretAPI",{value:api,writable:false,configurable:false});
+
 function render(){
- const state=game.getState();$("attempt-count").textContent=state.status==="playing"?`Essai ${state.attemptsUsed+1} sur ${MAX_ATTEMPTS}`:`${state.attemptsUsed} / ${MAX_ATTEMPTS} essais utilisés`;
+ const state=api.getState();$("attempt-count").textContent=state.status==="playing"?`Essai ${state.attemptsUsed+1} sur ${MAX_ATTEMPTS}`:`${state.attemptsUsed} / ${MAX_ATTEMPTS} essais utilisés`;
  const hist=$("history");hist.replaceChildren();
  if(!state.history.length){const e=document.createElement("div");e.className="empty";e.textContent="Vos essais validés apparaîtront ici.";hist.append(e);}
  state.history.forEach((entry,i)=>{const row=document.createElement("div");row.className="guess";row.setAttribute("aria-label",`Essai ${i+1}`);const pins=document.createElement("div");pins.className="pins";entry.proposal.forEach(c=>pins.append(pin(c)));const fb=document.createElement("div");fb.className="feedback";fb.setAttribute("aria-label",`${entry.wellPlaced} bien placée(s), ${entry.misplaced} mal placée(s)`);for(let n=0;n<entry.wellPlaced;n++){const d=document.createElement("span");d.className="dot exact";fb.append(d);}for(let n=0;n<entry.misplaced;n++){const d=document.createElement("span");d.className="dot misplaced";fb.append(d);}const count=document.createElement("span");count.className="feedback-count";count.textContent=`${entry.wellPlaced} / ${entry.misplaced}`;fb.append(count);row.append(pins,fb);hist.append(row);});
@@ -72,13 +91,11 @@ function render(){
  const palette=$("palette");palette.replaceChildren();COLORS.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="color-choice";b.disabled=state.status!=="playing";b.setAttribute("aria-pressed",String(draft[selected]===c));b.setAttribute("aria-label",`Choisir ${INFO[c][0]} pour l'emplacement ${selected+1}`);const sw=document.createElement("span");sw.className="swatch";sw.style.background=INFO[c][1];const label=document.createElement("span");label.textContent=INFO[c][0];b.append(sw,label);b.addEventListener("click",()=>{draft[selected]=c;const next=draft.findIndex((v,i)=>i>selected&&!v);if(next!==-1)selected=next;else if(draft.every(Boolean))selected=(selected+1)%4;render();message(`${INFO[c][0]} choisi. Vous pouvez modifier la proposition avant validation.`);});palette.append(b);});
  $("submit").disabled=state.status!=="playing";$("clear").disabled=state.status!=="playing";
 }
-function newGame(fixedCode){game=createGame(fixedCode);draft=["","","",""];selected=0;$("solution").className="solution-panel";$("solution").setAttribute("aria-label","Emplacement de la solution secrète");$("solution").hidden=false;$("solution").replaceChildren();const placeholder=document.createElement("p");placeholder.className="solution-placeholder";placeholder.textContent="La solution secrète apparaîtra ici si vous perdez la partie.";$("solution").append(placeholder);message("Nouvelle partie ! Composez une proposition de quatre couleurs.");render();}
-function submit(){const error=validateProposal(draft);if(error){message(error,"error");return;}const result=game.submit(draft);if(!result.ok){message(result.error,"error");return;}draft=["","","",""];selected=0;if(result.status==="won"){message(`Bravo ! Code trouvé en ${result.attempt} essai(s).`,"win");showEndScene("won");}else if(result.status==="lost"){message("Partie perdue après vos dix essais.","lose");showEndScene("lost",result.secret);}else message(`Indices : ${result.wellPlaced} bien placée(s) et ${result.misplaced} mal placée(s).`);render();}
+function newGame(fixedCode){if(fixedCode)api.startTestGame(fixedCode);else api.startGame();}
+function submit(){api.submitGuess(draft);}
 $("submit").addEventListener("click",submit);$("clear").addEventListener("click",()=>{if(game.getState().status!=="playing")return;draft=["","","",""];selected=0;message("Proposition effacée. Aucun essai consommé.");render();});$("new-game").addEventListener("click",()=>newGame());
 
-// API commune de test, version provisoire : elle utilise la même partie que l'interface.
-const api=Object.freeze({version:"0.2-provisional",startGame:()=>{newGame();return api.getState();},newGame:()=>{newGame();return api.getState();},startTestGame:code=>{newGame(code);return api.getState();},submitGuess:colors=>{const result=game.submit(colors);if(result.ok){draft=["","","",""];selected=0;if(result.status==="won"){message(`Victoire en ${result.attempt} essai(s).`,"win");showEndScene("won");}else if(result.status==="lost"){message("Partie perdue après vos dix essais.","lose");showEndScene("lost",result.secret);}else message(`Indices : ${result.wellPlaced} bien placée(s), ${result.misplaced} mal placée(s).`);}else message(result.error,"error");render();return {...result,state:api.getState()};},getState:()=>game.getState()});
-Object.defineProperty(window,"CodeSecretAPI",{value:api,writable:false,configurable:false});
+// La même API pilote le jeu visible et les tests automatisés.
 newGame();
 
 // Partage : QR code et actions utilisant l'adresse publique de l'application.
