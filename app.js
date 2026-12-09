@@ -1,4 +1,4 @@
-import {COLORS,MAX_ATTEMPTS,validateProposal} from "./game.js?v=13";
+import {COLORS,MAX_ATTEMPTS} from "./game.js?v=13";
 import {createCodeSecretAPI} from "./api.js?v=1";
 const INFO={rouge:["Rouge","#ef4444"],bleu:["Bleu","#3b82f6"],vert:["Vert","#22c55e"],jaune:["Jaune","#facc15"],orange:["Orange","#f97316"],violet:["Violet","#a855f7"]};
 let api,draft=["","","",""],selected=0;
@@ -93,7 +93,7 @@ function render(){
 }
 function newGame(fixedCode){if(fixedCode)api.startTestGame(fixedCode);else api.startGame();}
 function submit(){api.submitGuess(draft);}
-$("submit").addEventListener("click",submit);$("clear").addEventListener("click",()=>{if(game.getState().status!=="playing")return;draft=["","","",""];selected=0;message("Proposition effacée. Aucun essai consommé.");render();});$("new-game").addEventListener("click",()=>newGame());
+$("submit").addEventListener("click",submit);$("clear").addEventListener("click",()=>{if(api.getState().status!=="playing")return;draft=["","","",""];selected=0;message("Proposition effacée. Aucun essai consommé.");render();});$("new-game").addEventListener("click",()=>newGame());
 
 // La même API pilote le jeu visible et les tests automatisés.
 newGame();
