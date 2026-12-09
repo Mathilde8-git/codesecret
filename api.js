@@ -1,4 +1,4 @@
-import {COLORS,CODE_LENGTH,MAX_ATTEMPTS,createGame} from "./game.js";
+import {COLORS,CODE_LENGTH,MAX_ATTEMPTS,createGame} from "./game.js?v=13";
 
 /**
  * API publique du jeu. L'interface et les appels externes pilotent exactement
