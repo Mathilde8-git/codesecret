@@ -287,3 +287,96 @@ footer{color:#c5b17b;letter-spacing:.12em;font-size:.68rem}
 .defeat-scene>.seth-portrait{overflow:visible;min-width:0;min-height:220px;padding:8px;}
 .defeat-scene .seth-image{display:block!important;visibility:visible!important;opacity:1!important;width:100%;height:clamp(190px,27vw,300px);max-height:300px;object-fit:contain;object-position:center;background:#f4eee2;border:2px solid #d1a76a;border-radius:8px;}
 @media(max-width:600px){.defeat-scene>.seth-portrait{min-height:0;min-width:0;padding:6px}.defeat-scene .seth-image{height:clamp(150px,48vw,210px);max-height:210px}}
+
+
+/* Grande célébration solaire : Râ est désormais représenté par une véritable illustration. */
+.end-scene.victory-scene{
+  min-height:560px;
+  padding:clamp(22px,4vw,42px);
+  gap:15px;
+  border:3px solid #ffdf78;
+  background:
+    radial-gradient(ellipse at 50% 24%,#fff0a8a8 0,#e5a82f66 18%,transparent 48%),
+    repeating-linear-gradient(45deg,#f8d77b0b 0 2px,transparent 2px 13px),
+    linear-gradient(180deg,#49300d 0%,#a56b19 34%,#4a2d0b 72%,#17180e 100%);
+  box-shadow:0 0 0 5px #f4d27a26,0 0 42px #ffcf4d88,inset 0 0 48px #ffdb704d;
+}
+.victory-scene::before{
+  opacity:.7;
+  background:
+    radial-gradient(circle at 50% 18%,#fff4c8 0 2px,transparent 3px),
+    radial-gradient(circle at 18% 40%,#ffe39a 0 2px,transparent 3px),
+    radial-gradient(circle at 82% 40%,#ffe39a 0 2px,transparent 3px),
+    repeating-linear-gradient(90deg,transparent 0 34px,#f6d47b12 35px 37px);
+  background-size:48px 48px,37px 37px,53px 53px,auto;
+}
+.victory-scene>.hieroglyphs{color:#fff0a6;text-shadow:0 0 14px #ffcb45,0 2px 4px #4c2800;font-size:clamp(1.45rem,4vw,2.2rem)}
+.victory-scene>.egypt-landscape{
+  width:100%;max-width:760px;height:clamp(92px,13vw,140px);
+  border-bottom:5px solid #ffdc79;
+  background:radial-gradient(ellipse at 50% 100%,#ffdf83a8 0 15%,transparent 70%),linear-gradient(180deg,transparent 55%,#e9ad3d44);
+}
+.victory-scene .egypt-pyramid{
+  background:repeating-linear-gradient(0deg,transparent 0 10px,#68400d77 10px 12px),linear-gradient(105deg,#7a4a12 0%,#d89b2e 45%,#fff0a8 47%,#bd8122 100%);
+  filter:drop-shadow(0 0 8px #ffda70aa);
+}
+.victory-scene>.ra-portrait{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  width:clamp(210px,34vw,300px);height:auto;min-height:0;margin:6px auto 2px;padding:13px;
+  border:4px solid #ffe49a;border-radius:20px;
+  background:linear-gradient(145deg,#fff0b7,#d99b2e 28%,#633b0d 75%,#f2c65e);
+  box-shadow:0 0 0 7px #f4cf6b30,0 0 42px #ffdb70aa,inset 0 0 0 2px #fff4c7;
+}
+.victory-scene .deity-halo{
+  position:relative;top:auto;left:auto;transform:none;
+  display:grid;place-items:center;width:76px;height:76px;margin:-44px 0 -3px;
+  border:4px solid #fff0ad;border-radius:50%;
+  background:radial-gradient(circle,#fffbe2 0 22%,#ffdf63 24% 58%,#c47b13 60% 100%);
+  color:#fff9d6;font-size:3.3rem;line-height:1;
+  box-shadow:0 0 0 6px #f6d47a55,0 0 36px #ffdf63;
+}
+.victory-scene .ra-image{
+  display:block;width:100%;height:clamp(205px,34vw,290px);
+  object-fit:contain;object-position:center;
+  padding:8px;background:linear-gradient(180deg,#f9e9bd,#d7b56e);
+  border:2px solid #fff0b7;border-radius:10px;
+  filter:sepia(.14) saturate(1.2) contrast(1.05);
+}
+.victory-scene .ra-caption{
+  color:#fff1b7;font:900 .95rem Georgia,serif;letter-spacing:.18em;
+  text-shadow:0 2px 5px #3a2105;text-align:center;
+}
+.victory-scene .ra-credit{color:#f5e1ac;font-size:.62rem;text-align:center}
+.victory-scene .ra-credit a{color:#fff0b7;text-decoration:underline}
+.victory-scene>.solution-label{
+  color:#fff0a8;font-size:clamp(1.5rem,4vw,2.25rem);
+  text-shadow:0 2px 12px #ffbd36aa,0 3px 4px #351d05;
+}
+.victory-scene>.deity-message{color:#fff4d2;font-size:clamp(1rem,2.2vw,1.2rem);text-shadow:0 2px 5px #321b05}
+.victory-scene>.brendan-appearance{
+  max-width:190px;padding:8px 12px;
+  border:1px solid #f6d47a88;border-radius:14px;
+  background:linear-gradient(145deg,#69430f99,#20170caa);
+  box-shadow:0 0 20px #f0c65a30;
+}
+.victory-scene>.brendan-appearance img{border-color:#ffe49a;box-shadow:0 0 0 4px #f4cf6b25,0 8px 24px #0009}
+.victory-scene>.brendan-appearance figcaption{color:#fff0b7}
+@media(max-width:600px){
+  .end-scene.victory-scene{min-height:0;padding:20px 10px;gap:12px}
+  .victory-scene>.ra-portrait{width:min(78vw,245px);padding:10px}
+  .victory-scene .ra-image{height:clamp(190px,62vw,245px)}
+  .victory-scene .deity-halo{width:64px;height:64px;font-size:2.7rem;margin-top:-38px}
+  .victory-scene>.egypt-landscape{height:78px}
+}
+
+/* Finition dorée sur l'ensemble de l'expédition, sans toucher aux couleurs des pions. */
+:root{--gold:#f2ca63;--gold-light:#fff0ad;--blue:#f2ca63}
+.card,.share-card{border:2px solid #c69a43;box-shadow:0 22px 65px #0009,0 0 0 3px #f1ce7020,inset 0 1px #fff0ad35}
+.card{background:linear-gradient(145deg,#253626f7,#111d16f7),repeating-linear-gradient(45deg,#f5d47708 0 2px,transparent 2px 12px)}
+.button.primary{background:linear-gradient(135deg,#fff4c4 0%,#f3d16f 35%,#bd8124 100%);border:1px solid #fff2bd;box-shadow:0 3px 0 #805016,0 0 14px #f4d17a55}
+.button.quiet,.button.secondary{border-color:#c49a4e;box-shadow:inset 0 1px #fff0a522}
+.composer{background:linear-gradient(145deg,#33442b,#18271b);border:2px solid #b88a3e;box-shadow:inset 0 0 24px #e6bd5920}
+.guess,.message,.slot{border-color:#9c7a3d;box-shadow:inset 0 1px #fff0a512}
+.section-heading h2,.composer h3,.toolbar strong{color:#ffe49a;text-shadow:0 1px 8px #e3b94a44}
+.hero-seal{padding:9px 16px;border:1px solid #d5aa54;border-radius:999px;background:linear-gradient(90deg,#6b491b88,#bd8c3588,#6b491b88);box-shadow:0 0 20px #e9c15a25}
+body::before{border:2px solid #d7ad58a8;outline:1px solid #f4d78344}
