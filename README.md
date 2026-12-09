@@ -1,6 +1,6 @@
 # Mastermind — Code secret en couleurs
 
-**Version 1.0.1** · Variante pédagogique `code-couleurs-1.0`.
+**Version 1.0.2** · Variante pédagogique `code-couleurs-1.0`.
 
 ## Lancer le jeu
 Ouvrir `index.html` dans un navigateur récent. Aucun compte, serveur applicatif ou clé API n'est nécessaire. Tests automatisés : Node.js 18+ puis `npm test`.
@@ -24,7 +24,8 @@ Un panneau « Partager Mastermind » dans l’application affiche un QR code de 
 - `sw.js` : cache hors ligne.
 - `icons/` : icônes de l'application.
 - `style.css` : présentation responsive et direction artistique.
-- `app.js` : interface et API de test.
+- `app.js` : interface et branchement de l’API publique.
+- `api.js` : API JavaScript exposée sur `window.CodeSecretAPI`.
 - `game.js` : moteur, validation et calcul des indices.
 - `tests/game.test.js` : tests automatisés.
 - `AGENTS.md` : consignes pour Codex.
@@ -32,23 +33,30 @@ Un panneau « Partager Mastermind » dans l’application affiche un QR code de 
 ## API de test
 L'application expose `window.CodeSecretAPI` :
 ```js
-CodeSecretAPI.startGame();
-CodeSecretAPI.submitGuess(["rouge", "bleu", "vert", "jaune"]);
-CodeSecretAPI.getState();
-// Mode test : secret déterministe, mêmes règles et même état que l’interface
-CodeSecretAPI.startTestGame(["rouge", "bleu", "vert", "jaune"]);
-```
-L'état contient `status` (`playing`, `won`, `lost`), `attemptsUsed`, `attemptsRemaining` et `history`. Le secret n'est pas exposé par `getState()` ; il est retourné dans le résultat de la dixième proposition perdante pour permettre à l'interface d'afficher la solution.
+const api = window.CodeSecretAPI;
+api.version; // "0.2"
+api.colors;  // ["rouge", "bleu", "vert", "jaune", "orange", "violet"]
+api.startGame(); // démarre une nouvelle partie aléatoire
+api.submitGuess(["rouge", "bleu", "vert", "jaune"]); // soumet une proposition
+api.getState(); // lit l'état et l'historique, sans révéler le secret
 
-**Conformité API 0.2 : à confirmer impérativement.** Le document de projet exige l'API commune 0.2, mais ne donne pas dans son texte le schéma technique (noms exacts, arguments et formats de retour). L'API présente est donc une API de test provisoire (`0.2-provisional`), pas une preuve de conformité officielle. Il faut obtenir le contrat 0.2 fourni par l'enseignant et comparer chaque signature, chaque valeur de retour et le mode d'accès sur l'application publiée.
+// Mode de test déterministe :
+api.startTestGame(["rouge", "bleu", "vert", "jaune"]);
+api.newGame(); // alias de startGame
+```
+L'API est chargée avec l'application et pilote la même instance de jeu que les boutons visibles : un appel externe actualise aussi l'historique, les indices, le message et l'écran de fin. `getState()` renvoie `status` (`playing`, `won`, `lost`), `attemptsUsed`, `attemptsRemaining` et `history`. Le secret n'est jamais présent dans cet état ; il n'est renvoyé par le moteur qu'après la défaite pour afficher la solution. Une proposition invalide renvoie `ok: false` sans consommer d'essai.
+
+L'accès se fait depuis la console du navigateur sur l'application publiée : ouvrir les outils de développement, onglet Console, puis appeler `window.CodeSecretAPI`. L'API est aussi exportée par `api.js` pour les tests Node.js.
+
+**Conformité officielle :** le document de projet exige le contrat commun 0.2, mais ne donne pas les signatures ni le format exact des retours attendus. L'application expose maintenant une API fonctionnelle versionnée `0.2`, avec démarrage, soumission et lecture d'état. Il reste à comparer ces noms et formats au contrat technique 0.2 remis par l'enseignant avant de déclarer la conformité officielle.
 
 ## Choix avec Codex
 Le moteur est séparé de l'interface pour tester les règles sans dépendre des clics. Le score retire d'abord les occurrences exactes, puis associe les couleurs restantes ; cela évite le double comptage des répétitions. Les couleurs sont nommées et les emplacements accessibles au clavier et au toucher. La direction artistique est libre : pyramides égyptiennes, hiéroglyphes, jungle nocturne, pierre et ornements dorés. Les six couleurs des pions ne sont pas modifiées.
 
 ## Vérifications et limites
-Huit tests automatisés sont présents dans `tests/game.test.js` et couvrent la palette, les propositions invalides, les exemples de score, les répétitions, la victoire au dixième essai, la défaite et le verrouillage après la fin. Les résultats d'exécution consignés ci-dessous concernent le moteur en version **1.0.0** ; la correction 1.0.1 ne modifie pas `game.js`, mais les tests doivent être relancés avec `npm test` après récupération de cette version.
+Douze tests automatisés sont présents dans `tests/game.test.js` et couvrent la palette, les propositions invalides, les exemples de score, les répétitions, la victoire au dixième essai, la défaite et le verrouillage après la fin. Les résultats d'exécution consignés ci-dessous concernent le moteur en version **1.0.0** ; la version 1.0.2 ajoute quatre tests de l'API. Exécuter `npm test` pour obtenir le résultat réel de cette version.
 
-Restent à vérifier : la conformité officielle API 0.2 ; la publication GitHub Pages et l'ouverture du lien public ; le parcours complet dans un navigateur (y compris les images de victoire et de défaite) ; l'installation PWA et le mode hors ligne ; un essai sur smartphone réel avec modèle/appareil et résultat ; un retour de quelques lignes après avoir essayé le jeu d'un camarade. La documentation doit ensuite être mise à jour avec les résultats réellement observés.
+Restent à vérifier : l'exécution des douze tests sur la version 1.0.2, puis la comparaison de l'API avec le contrat officiel 0.2 ; la publication GitHub Pages et l'ouverture du lien public ; le parcours complet dans un navigateur (y compris les images de victoire et de défaite) ; l'installation PWA et le mode hors ligne ; un essai sur smartphone réel avec modèle/appareil et résultat ; un retour de quelques lignes après avoir essayé le jeu d'un camarade. La documentation doit ensuite être mise à jour avec les résultats réellement observés.
 
 ## Scénarios de vérification manuelle (moteur, version 1.0.0)
 
