@@ -12,10 +12,17 @@ function showEndScene(outcome,secret=null){
  const glyphs=document.createElement("div");glyphs.className="hieroglyphs";glyphs.setAttribute("aria-hidden","true");glyphs.textContent="𓂀 𓇳 𓆣 𓊖 𓋹 𓃭 𓅓";panel.append(glyphs);
  const landscape=document.createElement("div");landscape.className="egypt-landscape";landscape.setAttribute("aria-hidden","true");
  for(let i=0;i<3;i++){const pyramid=document.createElement("span");pyramid.className="egypt-pyramid pyramid-"+(i+1);landscape.append(pyramid);}panel.append(landscape);
- const deity=document.createElement("div");deity.className="deity-portrait "+(won?"ra-portrait":"seth-portrait");if(won)deity.setAttribute("aria-hidden","true");
+ const deity=document.createElement("div");deity.className="deity-portrait "+(won?"ra-portrait":"seth-portrait");
  if(won){
   const halo=document.createElement("span");halo.className="deity-halo";halo.textContent="☀";
-  const face=document.createElement("span");face.className="deity-face";face.textContent="𓁛";deity.append(halo,face);
+  const raImage=document.createElement("img");raImage.className="ra-image";
+  raImage.src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Ra_as_falcon.svg";
+  raImage.alt="Râ, dieu égyptien du Soleil, représenté avec une tête de faucon et un disque solaire";
+  raImage.loading="eager";raImage.decoding="async";raImage.referrerPolicy="strict-origin-when-cross-origin";
+  const raCaption=document.createElement("span");raCaption.className="ra-caption";raCaption.textContent="RÂ · DIEU DU SOLEIL";
+  const raCredit=document.createElement("small");raCredit.className="ra-credit";
+  raCredit.innerHTML='Illustration : PharaohCrab · <a href="https://commons.wikimedia.org/wiki/File:Ra_as_falcon.svg" target="_blank" rel="noopener">CC0 — domaine public</a>';
+  deity.append(halo,raImage,raCaption,raCredit);
  }else{
   const sethImage=document.createElement("img");sethImage.className="seth-image";
   sethImage.src="https://upload.wikimedia.org/wikipedia/commons/8/88/Seth.JPG";
