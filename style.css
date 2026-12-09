@@ -380,3 +380,14 @@ footer{color:#c5b17b;letter-spacing:.12em;font-size:.68rem}
 .section-heading h2,.composer h3,.toolbar strong{color:#ffe49a;text-shadow:0 1px 8px #e3b94a44}
 .hero-seal{padding:9px 16px;border:1px solid #d5aa54;border-radius:999px;background:linear-gradient(90deg,#6b491b88,#bd8c3588,#6b491b88);box-shadow:0 0 20px #e9c15a25}
 body::before{border:2px solid #d7ad58a8;outline:1px solid #f4d78344}
+
+
+/* Le sous-titre reste présent, mais sans cartouche ni encadrement. */
+.hero-seal{
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  text-shadow:0 1px 10px #e9c15a55;
+}
