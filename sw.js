@@ -1,4 +1,4 @@
-const CACHE_NAME="code-secret-v26";
+const CACHE_NAME="code-secret-v27";
 const ASSETS=["./","./index.html","./style.css","./app.js","./api.js","./game.js","./manifest.webmanifest","./icons/icon-192.svg","./icons/icon-512.svg"];
 
 self.addEventListener("install",event=>{
