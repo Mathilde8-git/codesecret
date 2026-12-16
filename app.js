@@ -62,6 +62,9 @@ function showEndScene(outcome,secret=null){
  const title=document.createElement("strong");title.className="solution-label";title.textContent=won?"Ra, dieu du Soleil, vous félicite !":"Dommage… tu as perdu !";panel.append(title);
  const speech=document.createElement("p");speech.className="deity-message";speech.textContent=won?"« Bravo, voyageur ! Ta perspicacité a percé le secret des pyramides. Le Soleil éclaire ta victoire ! »":"« Tu as échoué, voyageur… Le secret demeure inviolé. Le désert a eu raison de toi ! »";panel.append(speech);
  if(secret){const answer=document.createElement("div");answer.className="solution-answer";const caption=document.createElement("span");caption.className="answer-caption";caption.textContent="La combinaison secrète était :";answer.append(caption);const row=document.createElement("div");row.className="solution-pins";secret.forEach(c=>{const item=document.createElement("div");item.className="solution-item";item.append(pin(c));const name=document.createElement("span");name.textContent=INFO[c][0];item.append(name);row.append(item);});answer.append(row);panel.append(answer);}
+ // Amène automatiquement la zone de résultat dans la fenêtre après son rendu.
+ const scrollToSolution=()=>panel.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+ if(typeof window.requestAnimationFrame==="function")window.requestAnimationFrame(scrollToSolution);else scrollToSolution();
 }
 function handleApiEvent(event){
  if(event.type==="newGame"){
