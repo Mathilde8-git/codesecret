@@ -1,104 +1,88 @@
-# Mastermind — Code secret
+# Mastermind — Code secret en couleurs
 
-**Version :** 1.0.2 · **Variante :** `code-couleurs-1.0`
+**Version 1.0.2** · Variante pédagogique `code-couleurs-1.0`.
 
-## Présentation
+## Lancer le jeu
+Ouvrir `index.html` dans un navigateur récent. Aucun compte, serveur applicatif ou clé API n'est nécessaire. Tests automatisés : Node.js 18+ puis `npm test`.
 
-Jeu de déduction inspiré du Mastermind, réalisé en JavaScript. Le joueur doit découvrir une combinaison secrète de quatre couleurs parmi `rouge`, `bleu`, `vert`, `jaune`, `orange` et `violet`. Les répétitions sont autorisées.
+## Règles et source
+Le jeu applique l'annexe « Règles communes » du document *Projet — Code secret en couleurs, inspiré du Mastermind*, édition 2.2. Le secret est une suite fixe et aléatoire de quatre couleurs parmi `rouge`, `bleu`, `vert`, `jaune`, `orange`, `violet`, répétitions possibles. Dix propositions ordonnées de quatre couleurs sont autorisées. Une proposition invalide ne consomme pas d'essai. Les indices comptent d'abord les positions exactes, puis les couleurs présentes ailleurs parmi les occurrences restantes. Une occurrence ne compte qu'une fois. La victoire est possible au dixième essai ; après dix essais valides sans victoire, la partie est perdue. En cas de défaite, le jeu révèle immédiatement les quatre couleurs du code secret sous forme de pions colorés nommés.
 
-Le jeu suit l'annexe « Règles communes » du document *Projet — Code secret en couleurs, inspiré du Mastermind*, édition 2.2 :
+## Application installable (PWA)
+Le jeu possède un manifeste, des icônes SVG et un service worker. Après un premier chargement en ligne, les fichiers de l'application sont mis en cache. Le service worker a été corrigé en version 1.0.1 pour retrouver aussi les fichiers dont l'URL contient un paramètre de version (CSS/JavaScript), ce qui évite de recevoir la page HTML à la place d'un script ou d'une feuille de style hors connexion. L'installation et le comportement hors ligne doivent encore être vérifiés sur un navigateur et un smartphone réels. Les images des scènes de fin et le QR code proviennent de services externes : ils nécessitent une connexion Internet.
 
-- Dix propositions ordonnées de quatre couleurs au maximum.
-- Une proposition incomplète ou invalide est refusée sans consommer d'essai.
-- Les indices indiquent d'abord les couleurs bien placées, puis celles présentes mais mal placées. Chaque occurrence est comptée une seule fois.
-- La victoire reste possible au dixième essai. Après dix propositions valides sans victoire, la partie est perdue et la combinaison secrète est révélée avec ses quatre pions colorés.
+Sur iPhone/iPad : Safari > Partager > Ajouter à l'écran d'accueil. Sur Android/ordinateur : utiliser le bouton ou menu « Installer » du navigateur, s'il est proposé.
 
-## Lancer et tester
+L'icône de l'application se trouve dans `icons/` (formats SVG 192 et 512 px). Elle reprend le thème égyptien doré et le nom **Mastermind**, tout en conservant les couleurs des pions.
 
-Ouvrir `index.html` dans un navigateur récent. Aucun compte, serveur applicatif ou clé API n'est nécessaire.
+## Partager le jeu
+Un panneau « Partager Mastermind » dans l’application affiche un QR code de l’adresse publique et propose le partage natif ou la copie du lien. Le QR code est généré via un service externe ; une connexion Internet est requise pour le faire apparaître.
 
-Pour lancer les tests automatisés, utiliser Node.js 18 ou supérieur :
+## Fichiers
+- `index.html` : structure de la page et métadonnées PWA.
+- `manifest.webmanifest` : paramètres d'installation.
+- `sw.js` : cache hors ligne.
+- `icons/` : icônes de l'application.
+- `style.css` : présentation responsive et direction artistique.
+- `app.js` : interface et branchement de l’API publique.
+- `api.js` : API JavaScript exposée sur `window.CodeSecretAPI`.
+- `game.js` : moteur, validation et calcul des indices.
+- `tests/game.test.js` : tests automatisés.
+- `AGENTS.md` : consignes pour Codex.
 
-```bash
-npm test
-```
-
-## Fonctionnalités
-
-- Interface responsive pour ordinateur, tablette et téléphone.
-- Application installable (PWA) avec manifeste, icônes SVG et service worker. Après un premier chargement en ligne, les ressources de l'application sont mises en cache.
-- Partage par QR code, partage natif ou copie du lien.
-- Scènes de fin sur le thème de l'Égypte ancienne : Ra et Brendan Fraser à la victoire ; Seth, une momie et la combinaison révélée à la défaite.
-- Les six couleurs des pions restent inchangées.
-
-**Limites connues :** le QR code et les images des scènes de fin sont chargés depuis des services externes et nécessitent une connexion Internet. L'installation PWA et le fonctionnement hors ligne restent à vérifier sur des appareils réels.
-
-Sur iPhone/iPad : Safari > Partager > Ajouter à l'écran d'accueil. Sur Android et ordinateur : utiliser la commande « Installer » du navigateur si elle est proposée.
-
-## API JavaScript 0.2
-
-L'application expose `window.CodeSecretAPI`. L'API pilote la même partie que l'interface visible : les appels externes mettent donc aussi à jour l'historique, les indices et l'écran de fin.
-
+## API de test
+L'application expose `window.CodeSecretAPI` :
 ```js
 const api = window.CodeSecretAPI;
-
 api.version; // "0.2"
-api.colors;  // palette autorisée
-api.startGame(); // nouvelle partie aléatoire
-api.submitGuess(["rouge", "bleu", "vert", "jaune"]);
-api.getState(); // état et historique, sans le secret
+api.colors;  // ["rouge", "bleu", "vert", "jaune", "orange", "violet"]
+api.startGame(); // démarre une nouvelle partie aléatoire
+api.submitGuess(["rouge", "bleu", "vert", "jaune"]); // soumet une proposition
+api.getState(); // lit l'état et l'historique, sans révéler le secret
 
-// Pour les tests déterministes :
+// Mode de test déterministe :
 api.startTestGame(["rouge", "bleu", "vert", "jaune"]);
 api.newGame(); // alias de startGame
 ```
+L'API est chargée avec l'application et pilote la même instance de jeu que les boutons visibles : un appel externe actualise aussi l'historique, les indices, le message et l'écran de fin. `getState()` renvoie `status` (`playing`, `won`, `lost`), `attemptsUsed`, `attemptsRemaining` et `history`. Le secret n'est jamais présent dans cet état ; il n'est renvoyé par le moteur qu'après la défaite pour afficher la solution. Une proposition invalide renvoie `ok: false` sans consommer d'essai.
 
-`getState()` fournit notamment `status` (`playing`, `won`, `lost`), `attemptsUsed`, `attemptsRemaining` et `history`. Le secret n'est pas exposé par cet état ; il est transmis au moteur après une défaite pour afficher la solution. Une proposition invalide renvoie `ok: false` sans consommer d'essai.
+L'accès se fait depuis la console du navigateur sur l'application publiée : ouvrir les outils de développement, onglet Console, puis appeler `window.CodeSecretAPI`. L'API est aussi exportée par `api.js` pour les tests Node.js.
 
-Pour essayer l'API, ouvrir les outils de développement du navigateur, choisir l'onglet Console sur l'application publiée, puis saisir les commandes ci-dessus. L'API est également exportée par `api.js` pour les tests Node.js.
+**Conformité officielle :** le document de projet exige le contrat commun 0.2, mais ne donne pas les signatures ni le format exact des retours attendus. L'application expose maintenant une API fonctionnelle versionnée `0.2`, avec démarrage, soumission et lecture d'état. Il reste à comparer ces noms et formats au contrat technique 0.2 remis par l'enseignant avant de déclarer la conformité officielle.
 
-**Conformité :** le document de projet demande une API commune 0.2, mais ne précise pas les signatures ni les formats de retour attendus. L'API fonctionnelle versionnée 0.2 est intégrée ; sa conformité exacte reste à comparer avec le contrat technique fourni par l'enseignant.
+## Choix avec Codex
+Le moteur est séparé de l'interface pour tester les règles sans dépendre des clics. Le score retire d'abord les occurrences exactes, puis associe les couleurs restantes ; cela évite le double comptage des répétitions. Les couleurs sont nommées et les emplacements accessibles au clavier et au toucher. La direction artistique est libre : pyramides égyptiennes, hiéroglyphes, jungle nocturne, pierre et ornements dorés. Les six couleurs des pions ne sont pas modifiées.
 
-## Structure du projet
+## Vérifications et limites
+Douze tests automatisés sont présents dans `tests/game.test.js` et couvrent la palette, les propositions invalides, les exemples de score, les répétitions, la victoire au dixième essai, la défaite et le verrouillage après la fin. Les résultats d'exécution consignés ci-dessous concernent le moteur en version **1.0.0** ; la version 1.0.2 ajoute quatre tests de l'API. Exécuter `npm test` pour obtenir le résultat réel de cette version.
 
-| Fichier | Rôle |
-|---|---|
-| `index.html` | Page et métadonnées de l'application |
-| `style.css` | Mise en page responsive et thème graphique |
-| `app.js` | Interface et liaison avec l'API |
-| `api.js` | API publique `CodeSecretAPI` |
-| `game.js` | Moteur, validation et calcul des indices |
-| `manifest.webmanifest`, `sw.js` | Installation PWA et cache |
-| `icons/` | Icônes SVG 192 et 512 px |
-| `tests/game.test.js` | Tests automatisés |
-| `AGENTS.md` | Consignes destinées à Codex |
+Restent à vérifier : l'exécution des douze tests sur la version 1.0.2, puis la comparaison de l'API avec le contrat officiel 0.2 ; la publication GitHub Pages et l'ouverture du lien public ; le parcours complet dans un navigateur (y compris les images de victoire et de défaite) ; l'installation PWA et le mode hors ligne ; un essai sur smartphone réel avec modèle/appareil et résultat ; un retour de quelques lignes après avoir essayé le jeu d'un camarade. La documentation doit ensuite être mise à jour avec les résultats réellement observés.
 
-## Vérifications
+## Scénarios de vérification manuelle (moteur, version 1.0.0)
 
-Douze tests automatisés sont présents dans `tests/game.test.js`. Ils couvrent notamment la palette, les propositions invalides, le calcul des indices, les répétitions, la victoire au dixième essai, la défaite, le verrouillage après la fin et l'API.
+Les scénarios ci-dessous ont été consignés avant leur exécution. Pour connaître le secret sans modifier le jeu, ils utilisent le moteur de test `createGame(codeFixe)` de `game.js` (mode déterministe).
 
-Les trois scénarios ci-dessous ont été exécutés et consignés sur le moteur **1.0.0**. Ils ne constituent pas une validation complète de l'interface ni de la version actuelle.
+| Cas | État de départ connu | Action | Attendu |
+|---|---|---|---|
+| 1 — Proposition invalide | Nouvelle partie, secret fixé à [rouge, bleu, vert, jaune], 0 essai utilisé | Soumettre [rouge, bleu] | Refus avec `ok: false` ; état toujours `playing`, 0 essai utilisé et historique vide. |
+| 2 — Couleurs répétées | Nouvelle partie, secret fixé à [rouge, rouge, bleu, vert], 0 essai utilisé | Soumettre [rouge, rouge, rouge, rouge] | Proposition acceptée ; `wellPlaced: 2`, `misplaced: 0` ; 1 essai dans l'historique. |
+| 3 — Victoire au dernier essai puis verrouillage | Nouvelle partie, secret fixé à [rouge, bleu, vert, jaune], 0 essai utilisé | Soumettre neuf fois [violet, violet, violet, violet], puis le secret exact ; tenter ensuite une autre proposition | Les neuf premiers essais restent `playing` ; le dixième donne `won` ; la proposition suivante est refusée et l'état final ne change pas. |
 
-| Scénario | Action | Résultat observé (moteur 1.0.0) |
+### Résultats d'exécution consignés (version 1.0.0)
+
+| Cas | Obtenu | Verdict / version testée |
 |---|---|---|
-| Proposition invalide | Soumettre deux couleurs au lieu de quatre. | Refus ; 0 essai consommé ; historique vide. **Réussi.** |
-| Couleurs répétées | Secret `rouge, rouge, bleu, vert`, proposition `rouge, rouge, rouge, rouge`. | 2 bien placées, 0 mal placée ; essai accepté. **Réussi.** |
-| Victoire au dixième essai | Neuf propositions incorrectes, puis le code exact ; tenter encore après la victoire. | Victoire au 10e essai ; tentative suivante refusée. **Réussi.** |
+| 1 — Proposition invalide | `ok: false`, message « La proposition doit contenir exactement quatre couleurs. » ; état `playing`, 0 essai utilisé, 10 restants, historique vide. | **Réussi** · moteur v1.0.0 |
+| 2 — Couleurs répétées | `ok: true`, essai 1, `wellPlaced: 2`, `misplaced: 0` ; historique contient une proposition, 9 essais restants. | **Réussi** · moteur v1.0.0 |
+| 3 — Victoire au dernier essai puis verrouillage | Les neuf premiers essais restent `playing`. Le dixième renvoie `won`, `attempt: 10`, 4 bien placées et 0 mal placée. Une tentative après la victoire est refusée et l'état reste identique, à 10 essais utilisés. | **Réussi** · moteur v1.0.0 |
 
-**Bilan historique :** 3 scénarios sur 3 réussis sur le moteur 1.0.0. Les douze tests de la version 1.0.2 doivent être exécutés avec `npm test` pour confirmer le résultat actuel.
+**Bilan consigné : 3 scénarios sur 3 réussis sur le moteur.** Cela ne remplace pas un test manuel de l'interface dans un navigateur, ni les vérifications de la version 1.0.1.
 
-**À vérifier avant le rendu final :**
-- Exécuter les tests automatisés sur la version 1.0.2 et comparer l'API au contrat officiel 0.2.
-- Tester le parcours complet dans un navigateur, y compris les scènes de victoire et de défaite.
-- Vérifier l'installation PWA et le mode hors ligne sur un appareil réel.
-- Tester l'interface sur smartphone et consigner l'appareil ainsi que le résultat.
-- Essayer le jeu d'un camarade et rédiger un bref retour.
+## Scènes de fin — Égypte ancienne
+À la fin de chaque partie, le panneau de résultat devient un décor égyptien avec pyramides et frise de hiéroglyphes. En cas de victoire, Ra apparaît, félicite le joueur et Brendan Fraser célèbre la réussite. En cas de défaite, l'écran présente Seth, le message de défaite, une photographie de momie et les quatre pions de la solution. Les images distantes nécessitent Internet. Une nouvelle partie réinitialise entièrement la scène.
 
-## Publication et rendu
+## Publication et rendu pédagogique
+Dépôt : https://github.com/Mathilde8-git/codesecret  
+Application : https://mathilde8-git.github.io/codesecret/
 
-- **Dépôt GitHub :** https://github.com/Mathilde8-git/codesecret
-- **Jeu en ligne :** https://mathilde8-git.github.io/codesecret/
-
-Pour le rendu final J2, les éléments demandés sont : le tag Git `final`, les liens du dépôt et du jeu, les résultats de conformité de l'API et des tests, le compte rendu du test sur smartphone, le retour sur le jeu d'un camarade, ce README et une capsule vidéo individuelle de 4 à 5 minutes à déposer sur Cyberlearn.
-
-Ne jamais publier de conversations ni de secrets d'accès dans le dépôt public.
+Pour le rendu final J2, le document demande aussi : la version Git identifiée par le tag `final`, les liens du dépôt et de l'application, l'API 0.2 fonctionnelle sur l'application publiée avec ses résultats de conformité, quelques tests des règles et de l'API avec attendu/obtenu et une correction expliquée, un essai sur smartphone, un bref retour sur le jeu d'un camarade, ce README final et une capsule vidéo individuelle de 4 à 5 minutes à déposer sur Cyberlearn. Ne déposer ni conversations ni secrets d'accès dans le dépôt GitHub public.
